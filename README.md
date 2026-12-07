@@ -9,9 +9,8 @@
 <a href="https://chromewebstore.google.com/detail/nojjjpmicodkodnnllbdolpglhlclpdp"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/buttons/chrome-dark.png?v=2"><img src="assets/readme/buttons/chrome-light.png" width="362" height="56" alt="Add to Chrome: Chrome Web Store, also for Edge, Brave and Opera"></picture></a>&nbsp;&nbsp;
 <a href="https://addons.mozilla.org/en-US/firefox/addon/comix-chapter-downloader/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/buttons/firefox-dark.png?v=2"><img src="assets/readme/buttons/firefox-light.png" width="284" height="56" alt="Add to Firefox: Firefox Add-ons, Firefox 140 or newer"></picture></a>
 
-<a href="https://n3uralcreativity.top/comics-downloader/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/buttons/site-dark.png?v=2"><img src="assets/readme/buttons/site-light.png" width="223" height="56" alt="Visit the site: n3uralcreativity.top"></picture></a>
-
-<a href="https://discord.gg/U5vbV77w7S"><img src="https://img.shields.io/badge/Discord-Support%20server-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" height="44" alt="Discord: join the support server"></a>
+<a href="https://n3uralcreativity.top/comics-downloader/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/buttons/site-dark.png?v=2"><img src="assets/readme/buttons/site-light.png" width="223" height="56" alt="Visit the site: n3uralcreativity.top"></picture></a>&nbsp;&nbsp;
+<a href="https://discord.gg/U5vbV77w7S"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/buttons/discord-dark.png"><img src="assets/readme/buttons/discord-light.png" width="330" height="56" alt="Join the Discord: support server, help and site requests"></picture></a>
 
 <a href="https://n3uralcreativity.top/comics-downloader/">
   <img src="assets/readme/comics-downloader-promo.gif" width="800" alt="Comics Downloader promo: download manga from the sites you already read, 42 sites in one extension">
