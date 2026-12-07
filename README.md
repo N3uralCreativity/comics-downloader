@@ -11,6 +11,8 @@
 
 <a href="https://n3uralcreativity.top/comics-downloader/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/buttons/site-dark.png?v=2"><img src="assets/readme/buttons/site-light.png" width="223" height="56" alt="Visit the site: n3uralcreativity.top"></picture></a>
 
+<a href="https://discord.gg/U5vbV77w7S"><img src="https://img.shields.io/badge/Discord-Support%20server-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" height="44" alt="Discord: join the support server"></a>
+
 <a href="https://n3uralcreativity.top/comics-downloader/">
   <img src="assets/readme/comics-downloader-promo.gif" width="800" alt="Comics Downloader promo: download manga from the sites you already read, 42 sites in one extension">
 </a>
@@ -48,5 +50,7 @@ Comics Downloader 5's code is private. The open-source code of Comix Downloader 
 ### Something not working?
 
 - Check the site on the [status page](https://status.n3uralcreativity.top) and ask its helper.
-- [Open an issue](https://github.com/N3uralCreativity/comics-status/issues/new?template=site-problem.yml) and say which site, which chapter and what you saw.
-- **Missing a site?** Suggest it on the [announcement thread](https://github.com/N3uralCreativity/comics-downloader/issues/41).
+- Ask on the [Discord server](https://discord.gg/U5vbV77w7S): open a post in #help and say which site, which chapter and what you saw.
+- **Missing a site?** Ask for it in #site-requests on the same server.
+
+Support has moved to Discord, so new GitHub issues are closed.
