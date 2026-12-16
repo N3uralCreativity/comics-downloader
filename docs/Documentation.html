@@ -208,11 +208,30 @@
         <section id="comix">
           <h2>Comix</h2>
           <p>
-            On Comix the extension adds nothing to the page: everything happens in the panel, one chapter at a time. It saves what Comix’s
-            own reader has shown you, so the reader has to load every page first. Skip that and the download fails.
+            On Comix the extension adds nothing to the page: everything happens in the panel. Open a Comix series or chapter and the panel
+            offers three ways to download, as tabs at its top. Start with the first.
+          </p>
+          <h3>1. Whole series: the same series from another site</h3>
+          <p>
+            <strong>Whole series</strong> looks for the series on the other sites you have allowed and lists where it found it, with how far
+            each one goes, such as “Up to chapter 120, like Comix”. Pick the most up to date, then tick chapters (or all of them) and press
+            <strong>Download</strong>, as on any other site: nothing to scroll, and at full speed. The panel remembers that site for the
+            series; <strong>Change site</strong> picks another. It only looks on sites you have allowed, so allow a few first, or press
+            <strong>Also look on …</strong> in the panel. A site marked “Same name: check it’s the one” matched by title only.
+          </p>
+          <h3>2. From Comix: version 4’s way, at your own risk</h3>
+          <p>
+            <strong>From Comix</strong> downloads the series straight from Comix the way version 4 did: it opens the series, then each chapter,
+            in background tabs, one after another. Comix has blocked people who downloaded this way, sometimes for hours. Download a few
+            chapters at a time, and use Whole series when it finds the series.
+          </p>
+          <h3>3. This chapter: the one you have open</h3>
+          <p>
+            <strong>This chapter</strong> saves the chapter open in the tab, one at a time. It saves what Comix’s own reader has shown you, so
+            the reader has to load every page first. Skip that and the download fails.
           </p>
           <ol>
-            <li>Open the chapter you want on Comix. A series page can’t be saved, only an open chapter.</li>
+            <li>Open the chapter you want on Comix. A series page can’t be saved this way, only an open chapter.</li>
             <li>Scroll down to the very end of the chapter and wait until every page has finished loading: no loading animation left anywhere.</li>
             <li>To go faster, drag the scroll bar on the right down to the bottom, then back up and down again, until every page shows.</li>
             <li>Then press <strong>Download this chapter</strong> in the panel, and keep the chapter open in its tab until it has saved.</li>
@@ -308,8 +327,9 @@
         <section id="problems">
           <h2>Troubleshooting and questions</h2>
           <p>
-            The <a href="https://status.n3uralcreativity.top">status page</a> shows whether a site itself is working right now. Its helper walks
-            through these fixes, can put you in touch with me when I’m online, and writes a report you can file on GitHub.
+            The <a href="https://status.n3uralcreativity.top">status page</a> shows whether a site itself is working right now. Its helper, an AI,
+            answers from this page and the latest checks. When it can’t sort something out, it opens a private ticket for you on the
+            <a href="https://discord.gg/U5vbV77w7S">Discord server</a>, with your conversation already in it.
           </p>
           <div class="faq">
             <details>
@@ -379,8 +399,8 @@
             <details>
               <summary>Does it open tabs while downloading?</summary>
               <p>
-                No. Version 4 opened background tabs on Comix; version 5 fetches everything itself. On Comix it reads the chapter you already
-                have open, so scroll through it to the end before pressing Download.
+                Only if you choose <a href="#comix">From Comix</a> on Comix, version 4’s way. Everywhere else version 5 fetches everything itself.
+                On Comix, Whole series gets the series from another site, and This chapter reads the chapter you already have open.
               </p>
             </details>
             <details>
@@ -408,7 +428,7 @@
       <div class="bottom-in">
         <div>
           <a class="brand" href="./"><img src="assets/icon48.png" alt="" width="26" height="26" />Comics Downloader</a>
-          <p>Made by N3uralCreativity. Something not working? The <a href="https://status.n3uralcreativity.top">status page</a> has a helper that writes the report for you.</p>
+          <p>Made by N3uralCreativity. Something not working? The <a href="https://status.n3uralcreativity.top">status page</a> has a helper that answers, and gets you to a person when it can’t.</p>
         </div>
         <nav aria-label="Extension">
           <b>Extension</b>
