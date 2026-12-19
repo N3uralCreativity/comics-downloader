@@ -13,17 +13,70 @@ function el(tag, attrs = {}, ...children) {
   return e;
 }
 
-/** The same notices the extension's panel shows. */
+/** The same notices the extension's panel shows. One with a `banner` gets the big strip here instead. */
 async function notices() {
   const slot = document.getElementById('notices');
   if (!slot) return;
   const file = await fetch(`${STATUS_SITE}/notices.json`, { cache: 'no-cache' }).then((r) => r.json());
   for (const n of Array.isArray(file?.notices) ? file.notices : []) {
     if (typeof n?.text !== 'string' || (n.until && !(Date.parse(n.until) > Date.now()))) continue;
+    if (typeof n.banner?.title === 'string' && typeof n.banner.text === 'string') {
+      banner(slot, n);
+      continue;
+    }
     const p = el('p', { class: n.kind === 'warn' ? 'site-notice warn' : 'site-notice' }, n.text);
     if (typeof n.link === 'string' && n.link.startsWith('https://')) p.append(' ', el('a', { href: n.link }, 'More'));
     slot.append(p);
   }
+}
+
+const DISMISSED = 'dismissedBanners';
+const dismissed = () => {
+  try {
+    return JSON.parse(localStorage.getItem(DISMISSED)) ?? [];
+  } catch {
+    return [];
+  }
+};
+
+/** "4 d 21 h", "3 h 12 min", "8 min". */
+function timeLeft(ms) {
+  const d = Math.floor(ms / 86400_000);
+  const h = Math.floor((ms % 86400_000) / 3600_000);
+  const m = Math.max(1, Math.floor((ms % 3600_000) / 60_000));
+  return d ? `${d} d ${h} h` : h ? `${h} h ${m} min` : `${m} min`;
+}
+
+/** A big announcement under the top bar, with a countdown to `until`, until the visitor closes it. */
+function banner(slot, n) {
+  const b = n.banner;
+  if (dismissed().includes(n.id)) return;
+  const box = el('section', { class: 'banner', 'aria-label': b.title });
+  const row = el('div', { class: 'banner-in' });
+  if (typeof b.image === 'string' && (b.image.startsWith('assets/') || b.image.startsWith('https://'))) {
+    row.append(el('img', { class: 'banner-art', src: b.image, alt: '', width: '88', height: '88' }));
+  }
+  row.append(el('div', { class: 'banner-copy' }, el('strong', {}, b.title), el('span', {}, b.text)));
+  const end = Date.parse(n.until);
+  if (typeof b.countdown === 'string' && end) {
+    const left = el('b');
+    const tick = () => (end > Date.now() ? (left.textContent = timeLeft(end - Date.now())) : box.remove());
+    tick();
+    setInterval(tick, 30_000);
+    row.append(el('p', { class: 'banner-when' }, el('small', {}, b.countdown), left));
+  }
+  if (typeof n.link === 'string' && n.link.startsWith('https://')) row.append(el('a', { class: 'button primary', href: n.link }, n.linkLabel ?? 'More'));
+  const close = el('button', { class: 'banner-close', type: 'button', 'aria-label': 'Close' });
+  close.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /></svg>';
+  close.addEventListener('click', () => {
+    box.remove();
+    try {
+      localStorage.setItem(DISMISSED, JSON.stringify([...dismissed(), n.id].slice(-20)));
+    } catch {}
+  });
+  row.append(close);
+  box.append(row);
+  slot.append(box);
 }
 
 /** "39 of 42 sites working right now", from the status page's own data. */
