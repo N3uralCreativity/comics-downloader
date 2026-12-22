@@ -32,7 +32,7 @@
         <h1>Changelog</h1>
         <p class="lede">What changed in each version, then every commit to the public repository, read live from GitHub.</p>
         <div class="install">
-          <a class="button primary" href="#v5.0.16">What’s new in 5.0.16</a>
+          <a class="button primary" href="#v5.0.17">What’s new in 5.0.17</a>
           <a class="button" href="#history">Commit history</a>
         </div>
       </div>
@@ -40,6 +40,19 @@
 
     <main>
       <article class="doc">
+
+        <section id="v5.0.17" class="release">
+          <h2>5.0.17</h2>
+          <p class="updated">December 2026</p>
+          <h3>Fixed</h3>
+          <ul>
+            <li>Toonkotsu: downloading several chapters no longer stops with “HTTP 429” after the first one. The extension sends fewer pages at once, and when the site asks it to slow down, it waits and carries on (thanks Lynxeyes on Discord).</li>
+            <li>A download no longer waits forever on a site’s tab that the browser froze or that shows a dialog: the extension tells you which tab to click, and Pause stops at once.</li>
+            <li>Plus, Cloud Library: a chapter whose upload was cut off can be saved again within 10 minutes, not the next day, and saving is lighter when your library is large.</li>
+            <li>Plus: when you sign in again, your synced settings stay. Before, older settings on that browser could replace them.</li>
+            <li>Plus: a connection lost at the wrong moment no longer signs the browser out.</li>
+          </ul>
+        </section>
 
         <section id="v5.0.16" class="release">
           <h2>5.0.16</h2>
